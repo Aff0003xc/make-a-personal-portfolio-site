@@ -1,10 +1,7 @@
 (() => {
-  const STORAGE_KEY = "queueless_remembered_email";
-
   const form = document.getElementById("login-form");
   const emailInput = document.getElementById("email");
   const passwordInput = document.getElementById("password");
-  const rememberCheckbox = document.getElementById("remember-me");
   const emailError = document.getElementById("email-error");
   const passwordError = document.getElementById("password-error");
   const feedbackBanner = document.getElementById("form-feedback");
@@ -15,12 +12,6 @@
   const submitBtn = document.getElementById("submit-btn");
   const btnLabel = submitBtn.querySelector(".btn-label");
   const btnSpinner = submitBtn.querySelector(".btn-spinner");
-
-  const savedEmail = localStorage.getItem(STORAGE_KEY);
-  if (savedEmail) {
-    emailInput.value = savedEmail;
-    rememberCheckbox.checked = true;
-  }
 
   function showFieldError(input, errorEl, message) {
     input.classList.add("has-error");
@@ -51,13 +42,13 @@
   function setLoading(isLoading) {
     submitBtn.disabled = isLoading;
     btnSpinner.hidden = !isLoading;
-    btnLabel.textContent = isLoading ? "Signing in..." : "Sign in";
+    btnLabel.textContent = isLoading ? "Logging in..." : "Log in";
   }
 
   function validateEmail(value) {
     const trimmed = value.trim();
     if (!trimmed) {
-      return "Please enter your work email.";
+      return "Please enter your email.";
     }
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(trimmed)) {
@@ -102,7 +93,7 @@
       showBanner("info", `If an account exists for ${emailValue}, password reset instructions will be sent.`);
       return;
     }
-    showBanner("info", "Enter your work email above, then contact your QueueLess administrator to reset your password.");
+    showBanner("info", "Enter your email above, then contact your business administrator to reset your password.");
   });
 
   form.addEventListener("submit", (event) => {
@@ -134,20 +125,11 @@
     }
 
     const email = emailInput.value.trim();
-    if (rememberCheckbox.checked) {
-      localStorage.setItem(STORAGE_KEY, email);
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
-    }
-
     setLoading(true);
 
     window.setTimeout(() => {
       setLoading(false);
-      showBanner(
-        "success",
-        `Signed in as ${email}. Ready to connect to the QueueLess Admin Dashboard.`
-      );
+      showBanner("success", `Logged in as ${email}. Ready to load the Admin Dashboard.`);
       passwordInput.value = "";
     }, 550);
   });
